@@ -30,6 +30,12 @@
     "node": ">=20"
   },
   "devDependencies": {
-    "@playwright/test": "latest"
+    "@playwright/test": "latest",
+    "@types/node": "latest",
+    "typescript": "latest"
+  },
+  "dependencies": {
+    "dotenv": "latest",
+    "openai": "latest"
   }
 }
