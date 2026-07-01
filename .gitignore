@@ -1,0 +1,13 @@
+node_modules/
+playwright-report/
+test-results/
+.qa/results/*
+!.qa/results/.gitkeep
+.qa/reports/*
+!.qa/reports/.gitkeep
+.qa/generated/*
+!.qa/generated/.gitkeep
+.qa/auth/*
+!.qa/auth/.gitkeep
+.env
+.DS_Store

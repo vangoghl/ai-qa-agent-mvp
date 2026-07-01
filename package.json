@@ -1,0 +1,35 @@
+{
+  "name": "ai-qa-agent-mvp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "MVP template for an autonomous AI QA agent using Codex and Playwright.",
+  "scripts": {
+    "qa": "node scripts/run-qa.mjs",
+    "qa:scan": "node scripts/scan-project.mjs",
+    "qa:discover": "node scripts/discover-features.mjs",
+    "qa:cases": "node scripts/generate-cases.mjs",
+    "qa:generate": "node scripts/generate-playwright.mjs",
+    "qa:test": "playwright test",
+    "qa:report": "node scripts/report-from-playwright.mjs",
+    "qa:auth": "node scripts/save-storage-state.mjs",
+    "qa:demo": "node scripts/run-demo.mjs",
+    "qa:codex": "node scripts/run-codex.mjs",
+    "demo:start": "node examples/demo-app/server.mjs",
+    "test": "npm run qa:test"
+  },
+  "keywords": [
+    "qa",
+    "ai",
+    "codex",
+    "playwright",
+    "automation",
+    "e2e"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@playwright/test": "latest"
+  }
+}

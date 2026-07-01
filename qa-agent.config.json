@@ -1,0 +1,193 @@
+{
+  "$schema": "./.qa/schemas/qa-agent-config.schema.json",
+  "project": {
+    "name": "h2-market-dev",
+    "type": "web",
+    "packageManager": "yarn"
+  },
+  "app": {
+    "baseUrl": "https://dev.yesono.trade",
+    "healthcheckUrl": "https://dev.yesono.trade",
+    "reuseExistingServer": true,
+    "timeoutMs": 60000
+  },
+  "sources": {
+    "rootDir": "/Users/luo/workspace/h2-market",
+    "docs": [
+      "README.md",
+      "CLAUDE.md",
+      "docs/**/*.md",
+      "dydx-sdk-usage.md",
+      "部署指南.md"
+    ],
+    "code": [
+      "app/**/*",
+      "components/**/*",
+      "lib/**/*",
+      "types/**/*",
+      "utils/**/*",
+      "middleware.ts",
+      "next.config.js"
+    ],
+    "exclude": [
+      "node_modules/**",
+      ".git/**",
+      ".next/**",
+      ".open-next/**",
+      ".vercel/**",
+      ".wrangler/**",
+      "out/**",
+      "dist/**",
+      "build/**",
+      "coverage/**",
+      "scripts/stress-test/report-*.json",
+      "scripts/stress-test/report-*.md"
+    ]
+  },
+  "test": {
+    "outputDir": "tests/e2e/generated",
+    "maxCasesPerRun": 80,
+    "browsers": [
+      "chromium"
+    ],
+    "priorities": [
+      "P0",
+      "P1"
+    ],
+    "defaultWaitMs": 10000,
+    "workers": 1,
+    "destructiveFlowsEnabled": true,
+    "realMoneyTesting": {
+      "enabled": true,
+      "mode": "limited",
+      "requiresEnv": "REAL_MONEY_TESTING=I_UNDERSTAND",
+      "allowPlaceOrder": true,
+      "allowCancelOrder": true,
+      "allowWithdraw": false,
+      "allowTransfer": false,
+      "allowBridge": false,
+      "maxOrderAmount": "5",
+      "defaultOrderAmount": "5",
+      "orderType": "limit",
+      "limitPrice": "20",
+      "allowedMarkets": [
+        "/market/eth-price-on-november-2026"
+      ],
+      "tradeSide": "Yes",
+      "notes": "真实交易自动化仅允许 dev 域名、测试账号、小额白名单市场；当前使用 crypto 限价单：5 shares × 20¢。提现、转账、bridge 禁止。普通 npm run qa 会跳过最终下单。"
+    },
+    "storageState": {
+      "enabled": true,
+      "path": ".qa/auth/storage-state.json",
+      "captureUrl": "https://dev.yesono.trade",
+      "verifyRoutes": [
+        "/orders",
+        "/pna",
+        "/account/settings"
+      ]
+    },
+    "authenticatedRoutes": [
+      "/orders"
+    ],
+    "ignoredRoutes": [
+      {
+        "route": "/dashboards/sports",
+        "reason": "当前阶段忽略 dashboards sports 资源 404，聚焦自动化功能测试主流程。"
+      },
+      {
+        "route": "/markets/1",
+        "reason": "当前阶段忽略 markets/1 资源 404，聚焦自动化功能测试主流程。"
+      }
+    ],
+    "walletRequiredRoutes": [
+      "/pna",
+      "/pna?tab=orders",
+      "/account/settings"
+    ],
+    "mockSession": {
+      "enabled": true,
+      "description": "Read-only mock session for h2-market dev smoke tests. It restores frontend auth state without connecting a real wallet or placing trades.",
+      "user": {
+        "userId": "qa_mock_user",
+        "username": "qa_mock_user",
+        "displayName": "QA Mock User",
+        "email": "qa.mock@example.com",
+        "avatarUrl": null,
+        "avatarGradient": "from-cyan-500 to-blue-500",
+        "bio": "Automated QA mock account",
+        "smartAccountAddress": "0x0000000000000000000000000000000000000A11",
+        "walletAddress": "0x0000000000000000000000000000000000000A11",
+        "joinedDate": "2026-01-01T00:00:00.000Z",
+        "profileViews": 0,
+        "dydxAddress": "qa_dydx_mock",
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "updatedAt": "2026-01-01T00:00:00.000Z"
+      },
+      "token": {
+        "accessToken": "qa_mock_access_token",
+        "tokenType": "Bearer",
+        "expiresIn": 3600
+      }
+    }
+  },
+  "accounts": {
+    "normalUser": {
+      "username": "",
+      "password": ""
+    },
+    "lowBalanceUser": {
+      "username": "",
+      "password": ""
+    },
+    "adminUser": {
+      "username": "",
+      "password": ""
+    }
+  },
+  "safety": {
+    "forbidProduction": true,
+    "allowedDomains": [
+      "dev.yesono.trade"
+    ],
+    "forbiddenActions": [
+      "real_payment",
+      "real_transfer",
+      "real_withdraw",
+      "real_shipping",
+      "real_trade",
+      "create_order",
+      "create_market",
+      "wallet_connect",
+      "deposit",
+      "withdraw"
+    ],
+    "maxTransferAmount": "1.00",
+    "maxOrderAmount": "10.00"
+  },
+  "data": {
+    "resetCommand": "",
+    "seedCommand": ""
+  },
+  "report": {
+    "formats": [
+      "html",
+      "json",
+      "junit",
+      "markdown"
+    ],
+    "outputDir": ".qa/reports"
+  },
+  "issue": {
+    "provider": "markdown",
+    "createIssue": false,
+    "outputDir": ".qa/reports/issues",
+    "labels": [
+      "ai-qa",
+      "automated-test"
+    ]
+  },
+  "ai": {
+    "codexPrompt": ".qa/prompts/autonomous-qa.md",
+    "allowCodexToEditGeneratedTests": true
+  }
+}

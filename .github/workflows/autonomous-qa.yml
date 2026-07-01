@@ -1,0 +1,45 @@
+name: Autonomous AI QA
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+  schedule:
+    - cron: '0 18 * * *'
+
+jobs:
+  autonomous-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm install
+
+      - run: npx playwright install --with-deps
+
+      - name: Generate and run deterministic MVP tests
+        run: npm run qa
+        env:
+          APP_ENV: test
+
+      # Optional: uncomment after Codex CLI is installed and authenticated in your CI environment.
+      # - name: Let Codex enhance generated tests and triage failures
+      #   run: npm run qa:codex
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ai-qa-artifacts
+          path: |
+            .qa/generated
+            .qa/reports
+            .qa/results
+            playwright-report
+            test-results

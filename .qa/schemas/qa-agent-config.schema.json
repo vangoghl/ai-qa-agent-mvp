@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI QA Agent config",
+  "type": "object",
+  "required": [
+    "project",
+    "app",
+    "sources",
+    "test",
+    "safety"
+  ],
+  "properties": {
+    "project": {
+      "type": "object",
+      "required": [
+        "name",
+        "type"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "web",
+            "api",
+            "fullstack"
+          ]
+        },
+        "packageManager": {
+          "type": "string"
+        }
+      }
+    },
+    "app": {
+      "type": "object",
+      "required": [
+        "baseUrl"
+      ],
+      "properties": {
+        "baseUrl": {
+          "type": "string"
+        },
+        "startCommand": {
+          "type": "string"
+        },
+        "healthcheckUrl": {
+          "type": "string"
+        },
+        "reuseExistingServer": {
+          "type": "boolean"
+        },
+        "timeoutMs": {
+          "type": "number"
+        }
+      }
+    },
+    "sources": {
+      "type": "object",
+      "properties": {
+        "rootDir": {
+          "type": "string"
+        },
+        "docs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "code": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "exclude": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "test": {
+      "type": "object",
+      "properties": {
+        "outputDir": {
+          "type": "string"
+        },
+        "maxCasesPerRun": {
+          "type": "number"
+        },
+        "browsers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "destructiveFlowsEnabled": {
+          "type": "boolean"
+        }
+      }
+    },
+    "safety": {
+      "type": "object",
+      "properties": {
+        "forbidProduction": {
+          "type": "boolean"
+        },
+        "allowedDomains": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "forbiddenActions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "maxTransferAmount": {
+          "type": "string"
+        },
+        "maxOrderAmount": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

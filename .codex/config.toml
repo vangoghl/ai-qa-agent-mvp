@@ -1,0 +1,6 @@
+# Project-scoped Codex MCP config.
+# Codex will use this only in trusted project contexts.
+
+[mcp_servers.playwright]
+command = "npx"
+args = ["-y", "@playwright/mcp@latest", "--headless"]
